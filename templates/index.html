@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Selamat datang — Kuis & Prakiraan Cuaca</h1>
+
+<section class="card">
+  <h2>Cari cuaca kota</h2>
+  <form method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="city" placeholder="Masukkan nama kota">
+    <button type="submit">Cari</button>
+  </form>
+
+  <h3>Perkiraan 3 hari</h3>
+  <table>
+    <thead><tr><th>Tanggal</th><th>Hari</th><th>Siang (°C)</th><th>Malam (°C)</th><th>Deskripsi</th></tr></thead>
+    <tbody>
+      {% for f in forecast %}
+        <tr>
+          <td>{{ f.date }}</td>
+          <td>{{ f.day_name }}</td>
+          <td>{{ f.temp_day }}</td>
+          <td>{{ f.temp_night }}</td>
+          <td>{{ f.desc }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

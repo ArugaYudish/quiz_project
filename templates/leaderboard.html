@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Papan Peringkat</h2>
+<table>
+  <thead><tr><th>Nama Pemain</th><th>Skor Terbaik</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.display_name }}</td><td>{{ r.best_score if r.best_score is not none else 0 }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
